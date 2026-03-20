@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: verbas-rescisórias
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node dist/index.cjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true   # Render gera automaticamente um valor seguro
+      - key: PORT
+        value: 10000
